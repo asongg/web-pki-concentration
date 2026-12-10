@@ -1,0 +1,21 @@
+{
+  "01-05-2024.zip": {
+    "eligible": 2000,
+    "counts": {
+      "verified": 1996,
+      "unique_presented_parent_certificate": 1996,
+      "unique_terminal_presented_key": 1996,
+      "no_verified_presented_parent": 4
+    }
+  },
+  "01-03-2025.zip": {
+    "eligible": 2000,
+    "counts": {
+      "verified": 1993,
+      "unique_presented_parent_certificate": 1993,
+      "unique_terminal_presented_key": 1989,
+      "no_verified_presented_parent": 4,
+      "reported_issuer_mismatch": 3
+    }
+  }
+}
