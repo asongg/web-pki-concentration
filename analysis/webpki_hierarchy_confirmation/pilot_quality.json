@@ -1,0 +1,17 @@
+{
+  "design": "first 1000 named-issuer records per endpoint, feasibility only",
+  "2025-04-01": {
+    "eligible": 1000,
+    "verified": 999,
+    "exact_root": 999,
+    "exact_operator": 999,
+    "no_verified_presented_parent": 1
+  },
+  "2025-12-01": {
+    "eligible": 1000,
+    "verified": 997,
+    "exact_root": 997,
+    "exact_operator": 997,
+    "no_verified_presented_parent": 3
+  }
+}

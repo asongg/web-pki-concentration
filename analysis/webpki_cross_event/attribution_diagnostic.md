@@ -1,0 +1,7 @@
+# Post-outcome attribution diagnostic
+
+The prespecified 2022–2023 event gate failed. The reported-organization cohort has 17,987 matched observations and a large key-HHI decline, but the exact operator snapshot attribution identifies none of those observations as the assumed event owner category. This is an attribution discrepancy, not a missing-key problem. The frozen primary outcome remains failed.
+
+The CCADB defines separate subordinate CA ownership and parent CA ownership fields. The registry permits delegated ownership labels that differ from the certificate's subject organization. [CCADB field definitions](https://www.ccadb.org/cas/fields)
+
+Before running this diagnostic, fix the same 17,987 reported-organization cohort at both endpoints. For each of the original operator-snapshot and root-snapshot identity conventions, report aggregate exact attribution coverage, whether the attributed owner is unchanged over time, whether it matches the event category at both dates, and owner HHI and key HHI changes within the exact-owner-stable subset. Also report the aggregate number of observations for which exact root and exact subordinate-owner attribution differ. The diagnostic explains why the primary gate failed and tests the within-owner phenomenon under the observed registry labels. It does not alter the original hypothesis or count toward its pass decision. It remains exploratory because it was motivated by the primary outcome. No identities, keys, domain lists or rankings are written.

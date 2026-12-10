@@ -1,0 +1,17 @@
+# Final-event novelty audit
+
+The candidate Level 3 contribution is a multi-event empirical study of the dependence of Web PKI concentration trends on organizational hierarchy and directly observed issuing credentials, including a conditional stable-owner comparison and exact arithmetic measurement diagnostic. It extends the existing 2024–2025 broad concentration-reversal benchmark and the exploratory 2022–2023 within-owner redistribution finding. It does not claim novel mathematics, operator-inference methodology or a new CA policy.
+
+## Closest prior art
+
+- Habib et al., *Formalizing Dependence of Web Infrastructure*, SIGCOMM 2025, establishes concentration and regional dependence metrics and identifies provider-driven CA choice as an open causal question. [Paper](https://cs.stanford.edu/~gakiwate/papers/sigcomm25-centralization.pdf)
+- Ma et al., *What's in a Name? Exploring CA Certificate Control*, USENIX Security 2021, establishes that CA certificate identity and true operational control can diverge and develops Fides to infer shared operational control. This prior work places important limits on interpretations of registry-owner identity. [Paper](https://www.usenix.org/system/files/sec21-ma.pdf)
+- Durumeric et al., *Analysis of the HTTPS Certificate Ecosystem*, IMC 2013, measures the HTTPS ecosystem, trust hierarchies and temporal evolution. [Paper](https://conferences.sigcomm.org/imc/2013/papers/imc257-durumericAemb.pdf)
+- Döberl et al., *Chain-Sawing*, IFIP Networking 2024, analyzes longitudinal chain evolution, paths and CA usage. [Paper](https://opendl.ifip-tc6.org/db/conf/networking/networking2024/1571006348.pdf)
+- Havluciyan and Rylander, *Root of the Problem*, 2025, measures observed intermediate and root certificate distributions against CCADB via Censys. This is close prior art for exact intermediate identity and registry linkage. [Thesis](https://liu.diva-portal.org/smash/get/diva2%3A1991200/FULLTEXT01.pdf)
+- The Web Almanac reports issuer-name frequency trends, and Sectigo publicly announced its hierarchy migration. Those observations and the migration timeline are established. [Web Almanac](https://almanac.httparchive.org/en/2025/security); [Sectigo announcement and dates](https://www.sectigo.com/sectigo-public-root-cas-migration)
+- The [CCADB field reference](https://www.ccadb.org/cas/fields) establishes distinct root/parent and subordinate-owner roles. Using these registry fields is an existing practice. Treating name linkage, exact certificate linkage, and directly verified issuing-key identity separately is justified by the earlier attribution failure.
+
+A targeted search of Sectigo's 2025 transition, recent Web PKI concentration and certificate hierarchy measurement literature did not identify a direct duplicate of the combined matched multi-event and hierarchy-stable conditional comparisons. This is a bounded novelty assessment and cannot establish publication priority. The prospective contribution is the empirical comparison across events and the robustness of the observed granularity mechanism to fixing both hierarchy roles, if the frozen gate passes.
+
+The direct-key datasets all use the same crawler platform. The previous independent HTTP Archive issuer-name proxy could not resolve the event attribution. The work therefore tests generalizability across distinct observed historical events, while external platform and causal identification remain limitations.

@@ -1,0 +1,7 @@
+# Complementary independent-platform proxy
+
+Frozen after checking the available source date columns and before inspecting any issuer frequency outcomes in the selected window. The previous annual HTTP Archive export contains full issuer-name counts from the 2025 Web Almanac longitudinal worksheet. Use June 1, 2022 and July 1, 2023, the annual dates straddling the October 2022 event, separately for desktop and mobile. The post date is earlier than the main archived-chain endpoint.
+
+Map exact issuer display strings to the same prior CCADB subset's certificate CN and valid operator-snapshot owner, merging the two documented Amazon event labels. Report total mapping coverage. Within resolved Amazon-attributed observations, calculate issuer-name HHI at each date. Among other resolved owners present at both dates, calculate the baseline squared-count-weighted average of within-owner issuer-name HHIs, so the comparator owner weights are fixed. Report the Amazon versus comparator change contrast. Use the same material threshold (-0.05 drop and -0.05 contrast) descriptively only.
+
+These data are independently collected but cross-sectional and issuer-name-based. They do not verify issuing keys, identify a stable website cohort, guarantee that unmapped names belong to another owner, or identify causal effects. This proxy is supplementary and does not substitute for the primary exact-key matched-cohort gates. No individual owner/issuer counts or ranks are exported.

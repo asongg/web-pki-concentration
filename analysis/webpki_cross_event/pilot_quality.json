@@ -1,0 +1,6 @@
+{
+  "design": "first 1000 named-issuer observations per archive; schema and signature feasibility only",
+  "representative_sample": false,
+  "2022-09-01": {"eligible": 1000, "verified_direct_key": 999, "exact_registry_owner": 956, "reported_issuer_mismatch": 1},
+  "2023-12-01": {"eligible": 1000, "verified_direct_key": 994, "exact_registry_owner": 990, "no_verified_presented_parent": 5, "reported_issuer_mismatch": 1}
+}

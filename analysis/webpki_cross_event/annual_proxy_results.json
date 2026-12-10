@@ -1,0 +1,65 @@
+{
+  "dates": [
+    "2022-06-01",
+    "2023-07-01"
+  ],
+  "identity": "reported issuer display name",
+  "design": "annual cross-sectional aggregate",
+  "clients": {
+    "desktop": {
+      "total_https_pages": [
+        5326542,
+        12228648
+      ],
+      "registry_mapping_coverage": [
+        0.7702366751261888,
+        0.8297620472843769
+      ],
+      "event_n": [
+        0,
+        0
+      ],
+      "attribution_quality": [
+        {
+          "resolved": 4102698,
+          "no_valid_registry_match": 92874,
+          "ambiguous_including_event": 149674,
+          "blank_display_name": 981296
+        },
+        {
+          "resolved": 10146868,
+          "blank_display_name": 2081780
+        }
+      ],
+      "status": "unavailable_event_group"
+    },
+    "mobile": {
+      "total_https_pages": [
+        7788189,
+        16012427
+      ],
+      "registry_mapping_coverage": [
+        0.7388250336503133,
+        0.8108792627126419
+      ],
+      "event_n": [
+        0,
+        0
+      ],
+      "attribution_quality": [
+        {
+          "resolved": 5754109,
+          "no_valid_registry_match": 110651,
+          "ambiguous_including_event": 177525,
+          "blank_display_name": 1745904
+        },
+        {
+          "resolved": 12984145,
+          "blank_display_name": 3028277,
+          "ambiguous_including_event": 5
+        }
+      ],
+      "status": "unavailable_event_group"
+    }
+  }
+}

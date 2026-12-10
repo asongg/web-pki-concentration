@@ -1,0 +1,33 @@
+{
+  "source": "https://scans.io/data/crawler.ninja/index.html",
+  "archives": {
+    "2022-09-01": {
+      "name": "01-09-2022.zip",
+      "bytes": 3566618716,
+      "sha256": "25eb710f921182b8ac2f75eef6eb7c09e791f1c375668d327b9492a329172e11",
+      "sql_gzip_member_bytes": 3461502778,
+      "member_crc32": "61cfdd45"
+    },
+    "2023-12-01": {
+      "name": "01-12-2023.zip",
+      "bytes": 4114887305,
+      "sha256": "2c844b5f4016881125fa6e30566fd8f6feee27f6018e190be93faf681733a432",
+      "sql_gzip_member_bytes": 3977523473,
+      "member_crc32": "fafdd66c"
+    },
+    "2024-05-01": {
+      "name": "01-05-2024.zip",
+      "bytes": 1925668058,
+      "sha256": "16940863550f7aa49b5f2b0dcc58e26fa289545775edf49711f81d50359ccf3c",
+      "sql_gzip_member_bytes": 1845164569,
+      "member_crc32": "fe7329cb"
+    },
+    "2025-03-01": {
+      "name": "01-03-2025.zip",
+      "bytes": 3457411973,
+      "sha256": "57662ff738b085bb1178308952772a34fb5255a6420d2de5f432f9bcc3b899c3",
+      "sql_gzip_member_bytes": 3304806395,
+      "member_crc32": "4a4adfe1"
+    }
+  }
+}
