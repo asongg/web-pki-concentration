@@ -1,0 +1,24 @@
+{
+  "2023-02-01": {
+    "rows": 825203,
+    "amazon_labeled": 30668,
+    "old_issuer_name": 26839,
+    "exact_incident_chain": 26839,
+    "within_printed_leaf_dates": 26790,
+    "leaf_expired": 33,
+    "observation_time_missing": 3,
+    "leaf_not_yet_valid": 10,
+    "observation_or_leaf_unreadable": 3,
+    "archive_sha256": "1ac3b68b0dc30a17e5c35bacd1d1db0893aacaa98bc70b33968dd907be1e08c8"
+  },
+  "2023-05-30": {
+    "rows": 826186,
+    "amazon_labeled": 30836,
+    "old_issuer_name": 23,
+    "exact_incident_chain": 23,
+    "leaf_expired": 20,
+    "observation_or_leaf_unreadable": 1,
+    "within_printed_leaf_dates": 2,
+    "archive_sha256": "066496810ff872f90af4d5c0371e6ce158d06a5be4ff7f47c288dc259574397d"
+  }
+}
