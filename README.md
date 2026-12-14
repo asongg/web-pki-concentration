@@ -1,12 +1,13 @@
 # Web PKI Concentration at Multiple Levels
 
-Austin Song · University of Virginia · CS 6457
+Austin Song
+University of Virginia
 
-This artifact contains the archive parser, certificate verifier, experiment code, saved aggregate results, and plotting scripts.
+This artifact measures CA-owner and issuing-key concentration from archived TLS scans. GPT-6.2 Sol was used to help with parts of ideation as well as coding in the development process.
 
 ## Quick reproduction
 
-Run these commands from the repository root with Python 3.11 or newer.
+From the repository root, use Python 3.11 or newer.
 
 ```sh
 python3 -m venv .venv
@@ -16,7 +17,7 @@ python scripts/smoke_test.py
 python scripts/reproduce.py --output build
 ```
 
-The synthetic smoke test exercises SQL decoding and verifies a leaf against its direct signer. It also checks that two intermediate certificate variants sharing one public key count as a single key and tests the HHI calculation. The reproduction command regenerates both report figures and five CSVs from the saved aggregates. This path works without the historical archives. After dependencies have been installed it makes no network requests.
+The smoke test checks SQL parsing, certificate signature verification, and HHI on synthetic data. The quick run rebuilds the figures and CSVs in `build/` from the saved aggregates.
 
 | Output | Expected result |
 | --- | --- |
@@ -28,30 +29,34 @@ The synthetic smoke test exercises SQL decoding and verifies a leaf against its 
 
 ## Full reproduction from source archives
 
-Download the desired ZIPs from the [Crawler.Ninja archive index](https://scans.io/data/crawler.ninja/index.html). Keep the original filenames and do not unpack the ZIPs. Each snapshot is several gigabytes. The full collection takes about 30 GB, but each experiment needs only its two archives. The scripts stream the SQL instead of expanding it onto disk. Allow several minutes per archive depending on hardware. Hostnames and key identifiers are handled in memory. The shipped outputs are aggregates.
+Download the two ZIPs for your experiment from the [Crawler.Ninja archive index](https://scans.io/data/crawler.ninja/index.html) into `raw/`. Keep the original filenames and leave the ZIPs packed. Note that this is not a quick download, as the full set of archives is about 30 GB.
 
 | Analysis | Archives |
 | --- | --- |
-| Discovery | `01-05-2024.zip`, `01-03-2025.zip` |
-| Temporal validation | `01-04-2024.zip`, `01-04-2025.zip` |
+| May 2024 to March 2025 | `01-05-2024.zip`, `01-03-2025.zip` |
+| April 2024 to April 2025 | `01-04-2024.zip`, `01-04-2025.zip` |
 | Amazon event and attribution audit | `01-09-2022.zip`, `01-12-2023.zip` |
 | Sectigo confirmation | `01-04-2025.zip`, `01-12-2025.zip` |
 | Amazon retirement audit | `01-02-2023.zip`, `30-05-2023.zip` |
 
-Use the included fixed CCADB subset for the earlier windows and Amazon attribution. Sectigo accepts the original registry CSV (SHA-256 `731818fc9831ae50eaedeab50d74af0c389ad8ca2525111ac3f1c94e0bcb799c`) or a pinned [November 27, 2026 historical mirror](https://github.com/crtsh/ccadb_data/blob/69c03809661d7cfe293554f7c717fac9e6d5b40c/data/AllCertificateRecordsCSVFormatV5) (SHA-256 `0cb5aab5412c20c0a07145e1279dbc8972961db0639f058ac80c0a64e6d361f2`). The latter is versioned separately and uses dashes in dates. The loader normalizes that format. A current live export will differ.
+Check downloads by scan date, this example uses the two archives for the Amazon retirement audit.
 
 ```sh
 mkdir -p raw build
-# Put the downloaded crawl ZIPs in raw
-curl -fL \
-  https://raw.githubusercontent.com/crtsh/ccadb_data/69c03809661d7cfe293554f7c717fac9e6d5b40c/data/AllCertificateRecordsCSVFormatV5 \
-  -o raw/ccadb-2026-11-27.csv
-
-# This example verifies the two archives for the retirement audit
 python scripts/check_inputs.py raw 2023-02-01 2023-05-30
 ```
 
-Run the command pair for each experiment you've downloaded. The second command compares the new output with the saved reference.
+For Sectigo, also download the pinned CCADB snapshot. The broad windows and Amazon event analysis use the CCADB subset included in the repository.
+
+```sh
+curl -fL \
+  https://raw.githubusercontent.com/crtsh/ccadb_data/69c03809661d7cfe293554f7c717fac9e6d5b40c/data/AllCertificateRecordsCSVFormatV5 \
+  -o raw/ccadb-2026-11-27.csv
+```
+
+The snapshot's SHA-256 is `0cb5aab5412c20c0a07145e1279dbc8972961db0639f058ac80c0a64e6d361f2`. If you already have the original CCADB CSV, `--registry` also accepts it (SHA-256 `731818fc9831ae50eaedeab50d74af0c389ad8ca2525111ac3f1c94e0bcb799c`).
+
+Run the commands for the archives you downloaded. `check_rerun.py` compares each result with the saved reference.
 
 ```sh
 A=analysis
@@ -79,8 +84,4 @@ python scripts/retirement.py --archive-dir raw --output build/retirement.json \
 python scripts/check_rerun.py retirement build/retirement.json
 ```
 
-If a script reports a missing archive, confirm the filename and make sure the download finished. If an input hash differs, verify the historical date and download source. If the Sectigo registry hash differs, use the pinned mirror shown above. The Amazon broad test is expected to report a failed primary gate. The same-site follow-up explains the operator-attribution discrepancy separately. A matched observation in a frozen cohort does not imply that every deployment under the same CA behaves identically.
-
-## Verification and interpretation
-
-The broad-window reruns reproduced the reported cohort sizes, concentration ranges, and accounting. The Amazon event, Amazon attribution audit, and Sectigo confirmation matched the saved JSON from the original study. The Amazon retirement audit reproduced 26,839 February and 23 May verified presentations of the old intermediate. One May HTTP timestamp was unreadable. The leaf validity classification describes the leaf's printed date interval at observation time. Browser acceptance and user outages require other evidence.
+The Amazon broad run is expected to report a failed primary gate. The attribution audit checks why the operator match returned zero sites.
